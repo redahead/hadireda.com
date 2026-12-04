@@ -1,0 +1,122 @@
+[
+  {
+    "slug": "gebetsmoment",
+    "name": "Gebetsmoment",
+    "color": "#1f3d2f",
+    "platform": "iPhone &amp; Android · Glaube",
+    "blurb": "Dein Tagespsalm, der Rosenkranz und die Bibel zum Hören – für einen ruhigen Moment mit Gott.",
+    "claim": "Jeden Tag ein Moment mit Gott.",
+    "about": "Gebetsmoment ist eine Gebets-App von Christen für Christen. Jeden Tag wartet ein Psalm auf dich, der Rosenkranz begleitet dich Perle für Perle, und die Bibel liest dir vor. Psalmen, gespeicherte Karten, Rosenkranz und Erinnerungen funktionieren auch ohne Internet.",
+    "features": [
+      [
+        "Psalm des Tages",
+        "Jeden Morgen ein Psalm mit Bild und Tagesgebet. Lieblingspsalmen speicherst du als Karte."
+      ],
+      [
+        "Rosenkranz zum Mitbeten",
+        "Tippe auf die Perle oder wische weiter. Die App merkt sich, wo du stehengeblieben bist."
+      ],
+      [
+        "Bibel hören",
+        "Psalmen und Lesungen zum Zuhören, mit Schlaf-Timer und Merkliste."
+      ],
+      [
+        "Deine Gebetswoche",
+        "Feste Gebetszeiten mit Erinnerung. Ein verpasster Tag ist kein Problem."
+      ],
+      [
+        "Novenen und Anliegen",
+        "Neun Tage für ein Anliegen beten, jeden Tag mit einer Erinnerung."
+      ]
+    ],
+    "screens": [
+      "Rosenkranz: Gegrüßet seist du, Maria",
+      "Startseite mit Psalm des Tages",
+      "Psalm 23 zum Anhören"
+    ]
+  },
+  {
+    "slug": "bildschirmzeit",
+    "name": "Bildschirmzeit",
+    "color": "#f27a2b",
+    "platform": "iPhone · Familie",
+    "blurb": "Kinder erledigen Aufgaben und sammeln Coins. Die tauschen sie gegen Bildschirmzeit, die ihre Eltern freigeben.",
+    "claim": "Aufgaben erledigen, Zeit verdienen.",
+    "about": "Bildschirmzeit ist für Familien mit Kindern von 8 bis 14. Eltern legen Aufgaben mit festen Coin-Werten an, Kinder melden, wenn sie fertig sind. Nach der Bestätigung landen die Coins im Guthaben – und das tauschen Kinder gegen Bildschirmzeit oder andere Belohnungen, die ihr gemeinsam festlegt.",
+    "features": [
+      [
+        "Aufgaben mit Coins",
+        "Zimmer aufräumen, Hausaufgaben, Staubsaugen: Eltern legen fest, was eine Aufgabe wert ist."
+      ],
+      [
+        "Eltern bestätigen",
+        "Coins gibt es erst nach der Bestätigung. Ein Foto als Nachweis ist freiwillig."
+      ],
+      [
+        "Zeit und Wünsche",
+        "Coins gegen Bildschirmzeit tauschen, gegen ein Erlebnis oder für einen größeren Wunsch sparen."
+      ],
+      [
+        "Eltern behalten die Regeln",
+        "Welche Apps, wie lange am Tag und wann Ruhezeit ist, bestimmen die Eltern."
+      ],
+      [
+        "Fair gebaut",
+        "Keine Zufallsgewinne, kein Kaufdruck, keine Ranglisten."
+      ]
+    ],
+    "screens": [
+      "Quests mit Coins",
+      "Startseite mit Bildschirmzeit-Guthaben",
+      "Shop mit Belohnungen"
+    ]
+  },
+  {
+    "slug": "arzt24",
+    "name": "Arzt24",
+    "color": "#2f5bea",
+    "platform": "iPhone · Gesundheit",
+    "blurb": "Freie Arzttermine in deiner Nähe auf einen Blick – der früheste Termin steht oben.",
+    "claim": "Freie Arzttermine. Sofort sichtbar.",
+    "about": "Arzt24 zeigt dir, welche Ärztinnen und Ärzte in deiner Nähe als Nächstes Zeit haben. Du filterst nach Fachrichtung, Kasse, Ort und Tageszeit, siehst die Praxen in einer Liste oder auf der Karte und buchst direkt über den Online-Kalender der Praxis.",
+    "features": [
+      [
+        "Früheste Termine zuerst",
+        "Wer heute oder morgen noch Zeit hat, steht ganz oben."
+      ],
+      [
+        "Liste oder Karte",
+        "Alle Praxen mit freien Terminen in deiner Umgebung, auch auf der Karte."
+      ],
+      [
+        "Deine Hausarztpraxis",
+        "Die nächsten freien Termine deiner Hausärztin direkt auf dem Startbildschirm."
+      ],
+      [
+        "Benachrichtigen",
+        "Ist gerade nichts frei, meldet sich Arzt24, sobald bei deiner Praxis ein Termin frei wird."
+      ],
+      [
+        "In deiner Sprache",
+        "Deutsch, Englisch, Türkisch, Bosnisch/Kroatisch/Serbisch, Rumänisch, Polnisch, Ungarisch, Ukrainisch, Arabisch und Persisch."
+      ]
+    ],
+    "screens": [
+      "Suchergebnisse als Liste",
+      "Startseite: Finde deinen Arzttermin",
+      "Praxen auf der Karte"
+    ]
+  },
+  {
+    "slug": "stapel",
+    "name": "Stapel",
+    "color": "#9aa3b5",
+    "missing": true,
+    "platform": "App in Vorbereitung",
+    "blurb": "Informationen zu Stapel werden hier ergänzt.",
+    "claim": "Stapel",
+    "about": "Hier entsteht die zentrale Anlaufstelle für Informationen, Support und Datenschutz zu Stapel.",
+    "features": [],
+    "screens": []
+  }
+]
