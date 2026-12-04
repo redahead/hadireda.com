@@ -48,4 +48,18 @@ GitHub Pages unterstützt dieses statische Informationsportal im kostenlosen Tar
 
 Die Domainregistrierung und DNS bleiben bei easyname. Bestehende Mail-Einträge (MX, SPF, DKIM und DMARC) müssen bei der Web-Umstellung erhalten bleiben.
 
-Die Domaindatei `CNAME` wird erst bei tatsächlicher Zuordnung der Domain angelegt. Bis dahin bleibt die GitHub-Preview erreichbar.
+Die Domain `hadireda.com` ist dem Repository `redahead/hadireda.com` zugeordnet. Die `CNAME`-Dateien im Quellverzeichnis und in `docs/` halten diese Zuordnung bei weiteren Veröffentlichungen fest.
+
+Bei easyname konfiguriert am 04.12.2026:
+
+| Name | Typ | Ziel | TTL |
+| --- | --- | --- | --- |
+| @ | A | 185.199.108.153 | 300 |
+| @ | A | 185.199.109.153 | 300 |
+| @ | A | 185.199.110.153 | 300 |
+| @ | A | 185.199.111.153 | 300 |
+| www | CNAME | redahead.github.io | 300 |
+
+Die Google-MX-Einträge, TXT-Einträge, Nameserver und der vorhandene Wildcard-A-Eintrag wurden nicht geändert. Die bisherige A-Adresse von Hauptdomain und `www` war `91.151.19.12` (TTL 3600). Bei der Umstellung kann diese Adresse in DNS-Caches noch bis zum Ablauf der alten TTL auftauchen.
+
+Alle Kontaktlinks verwenden `hello@hadireda.com`. Ob diese Adresse bei Google als Postfach oder Alias eingerichtet ist, wurde nicht verifiziert. Es wurde keine Test-E-Mail verschickt und kein Mail-Tarif gebucht.
