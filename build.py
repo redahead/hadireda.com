@@ -101,6 +101,14 @@ def page(path, title, desc, body, current=""):
 APPS = json.loads((SOURCE / "apps.json").read_text())
 
 
+def fragment(slug, name):
+    """Optionales HTML-Fragment aus content/<slug>/<name>.html; {{COMPANY}} und {{EMAIL}} werden ersetzt."""
+    path = SOURCE / "content" / slug / f"{name}.html"
+    if not path.exists():
+        return ""
+    return path.read_text(encoding="utf-8").replace("{{COMPANY}}", COMPANY).replace("{{EMAIL}}", EMAIL)
+
+
 def t(app, text):
     """Platzhalter nur bei Apps, für die noch Inhalte fehlen."""
     return text
@@ -165,6 +173,8 @@ f"""<section class="portfolio-head wrap">
 for app in APPS:
     n, slug = app["name"], app["slug"]
     tabs = lambda pre: app_tabs(app, pre)
+    support_fragment = fragment(slug, "support")
+    support_extra = f"\n{support_fragment.rstrip()}" if support_fragment.strip() else ""
 
     # ---------- App-Seite ----------
     feats = "\n    ".join(f'<li><strong>{t(app, a)}</strong><span>{b}</span></li>' for a, b in app["features"])
@@ -200,7 +210,7 @@ for app in APPS:
   <h2>Kontakt</h2>
   <p>E-Mail: <a href="mailto:{SUPPORT}?subject={n}%20Support">{SUPPORT}</a><br>
   </p>
-  <p>Hilfreich ist, wenn du mitschickst: Gerät, Betriebssystem-Version, App-Version und eine kurze Beschreibung, was passiert ist.</p>
+  <p>Hilfreich ist, wenn du mitschickst: Gerät, Betriebssystem-Version, App-Version und eine kurze Beschreibung, was passiert ist.</p>{support_extra}
 
   <h2>Daten und Konto löschen</h2>
   <p>Du möchtest Auskunft zu deinen Daten oder eine Löschung anfragen? Auf der <a href="../datenloeschung/index.html">Seite zur Datenlöschung</a> findest du den Kontakt und die benötigten Angaben.</p>
@@ -213,8 +223,7 @@ for app in APPS:
 </article>""") + '</div>', "apps")
 
     # ---------- Datenschutz: eigener Text je App ----------
-    privacy_path = SOURCE / "content" / slug / "datenschutz.html"
-    privacy_body = privacy_path.read_text() if privacy_path.exists() else f"""<h1>Datenschutz {n}</h1>
+    privacy_body = fragment(slug, "datenschutz") or f"""<h1>Datenschutz {n}</h1>
   <div class="draft-note"><strong>Erklärung in Vorbereitung</strong><p>Die vollständige Datenschutzerklärung für {n} ist noch nicht veröffentlicht. Dieser Hinweis ersetzt keine Datenschutzerklärung.</p></div>
   <p>Bei Fragen zur Verarbeitung deiner Daten wende dich an <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
   <p><a href="../../impressum/index.html">Angaben zum Anbieter</a> · <a href="../datenloeschung/index.html">Datenlöschung anfragen</a></p>"""

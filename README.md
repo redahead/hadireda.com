@@ -28,7 +28,13 @@ python3 build.py
 python3 -m http.server 8765 --directory docs
 ```
 
-`docs/` enthält nur auslieferbare Dateien. Generierte HTML-Dateien nicht direkt bearbeiten; Änderungen dort würden beim nächsten Build überschrieben. Nach einem Build `apps.json`, `build.py`, `content/`, Assets und `docs/` gemeinsam committen und pushen. GitHub Pages veröffentlicht `main:/docs` automatisch.
+Optional ergänzt `content/<slug>/support.html` die Support-Seite (z. B. häufige Fragen). In beiden Fragmenten werden `{{COMPANY}}` und `{{EMAIL}}` beim Build ersetzt.
+
+Die GitHub Action `.github/workflows/build.yml` prüft den Build und die erzeugten Links bereits bei Pull Requests. Nach Änderungen an den Quelldateien auf `main` baut sie `docs/` neu, committet das Ergebnis und fordert ausdrücklich einen GitHub-Pages-Build an. Das ist nötig, weil ein Bot-Commit mit `GITHUB_TOKEN` allein keine Pages-Veröffentlichung auslöst. Der Veröffentlichungsjob läuft nur auf `main` und benötigt keine zusätzlichen Secrets. Lokal bauen ist für die Veröffentlichung nicht mehr nötig.
+
+`docs/` enthält nur auslieferbare Dateien. Generierte HTML-Dateien nicht direkt bearbeiten; Änderungen dort würden beim nächsten Build überschrieben. Zum Prüfen eines PRs kann `docs/` bereits lokal erzeugt und mitcommittet werden. GitHub Pages veröffentlicht weiterhin `main:/docs`.
+
+Lokale Prüfung: `python3 -m unittest discover -s tests -v`. Sie baut die Website in einem temporären Verzeichnis und prüft die Stapel-Fragmente, Kontaktlinks, Platzhalter, App-Icons, internen Links und Hosting-Dateien.
 
 ## Aktueller Inhaltsstatus
 
@@ -38,7 +44,6 @@ Die Website ist eine Vorschau mit `noindex, nofollow` und einem sichtbaren Hinwe
 - Gewerbe-/Kammerangaben, Behörde und gegebenenfalls erforderliche Offenlegungsangaben im Impressum.
 - Je App: tatsächliche Datenarten, Zwecke, Rechtsgrundlagen, Empfänger/Dienstleister, Speicherfristen, Konten, Löschwege, Käufe und gegebenenfalls Daten Minderjähriger oder sensible Daten.
 - App-Store-Links, sofern gewünscht. Leere Buttons wurden entfernt.
-- Inhalte zu Stapel.
 
 Erst nach Vervollständigung die Vorschauhinweise und `noindex` in `build.py` entfernen und `robots.txt` entsprechend anpassen. Eine Website ersetzt keine Prüfung, ob die Rechtstexte zur tatsächlich veröffentlichten App passen.
 

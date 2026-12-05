@@ -110,13 +110,33 @@
   {
     "slug": "stapel",
     "name": "Stapel",
-    "color": "#9aa3b5",
-    "missing": true,
-    "platform": "App in Vorbereitung",
-    "blurb": "Informationen zu Stapel werden hier ergänzt.",
-    "claim": "Stapel",
-    "about": "Hier entsteht die zentrale Anlaufstelle für Informationen, Support und Datenschutz zu Stapel.",
-    "features": [],
+    "color": "#4C3DF5",
+    "platform": "iPhone · Dienstprogramme",
+    "blurb": "Sortiert deine Screenshots automatisch und zeigt dir, was weg kann. Alles direkt auf deinem iPhone.",
+    "claim": "Screenshots aufräumen. Platz frei.",
+    "about": "Stapel liest deine Screenshots und legt sie in Stapel: Tickets & Pässe, Belege, Rezepte, Orte, Chats und Codes. Abgelaufene Tickets, benutzte Codes und doppelte Bilder schlägt die App zum Löschen vor. Gelöscht wird nur, was du bestätigst.",
+    "features": [
+      [
+        "Sortiert sich von selbst",
+        "Tickets, Belege, Rezepte und Orte landen automatisch im passenden Stapel."
+      ],
+      [
+        "Erkennt, was weg kann",
+        "Abgelaufene Tickets, benutzte Einmal-Codes, doppelte Screenshots und zugestellte Bestellungen."
+      ],
+      [
+        "Du entscheidest",
+        "Nichts wird ohne Bestätigung gelöscht. Favoriten und eigene Alben bleiben unangetastet."
+      ],
+      [
+        "Privat auf dem iPhone",
+        "Die Erkennung läuft komplett auf dem Gerät. Kein Konto, keine Uploads, kein Tracking."
+      ],
+      [
+        "Läuft im Hintergrund",
+        "Beim ersten Sortieren kannst du die App einfach verlassen."
+      ]
+    ],
     "screens": []
   }
 ]
