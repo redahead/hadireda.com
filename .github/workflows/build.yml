@@ -1,0 +1,43 @@
+name: Website bauen
+
+# Baut docs/ aus apps.json, build.py, content/ und assets/ neu und committet das Ergebnis.
+# GitHub Pages veröffentlicht danach main:/docs wie bisher.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "apps.json"
+      - "build.py"
+      - "content/**"
+      - "assets/**"
+      - ".github/workflows/build.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: website-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Seiten erzeugen
+        run: python3 build.py
+      - name: docs/ committen, falls sich etwas geändert hat
+        run: |
+          if [ -n "$(git status --porcelain docs)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add docs
+            git commit -m "docs: Website neu gebaut"
+            git push
+          else
+            echo "Keine Änderungen in docs/"
+          fi

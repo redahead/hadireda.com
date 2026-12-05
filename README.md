@@ -28,6 +28,10 @@ python3 build.py
 python3 -m http.server 8765 --directory docs
 ```
 
+Optional ergänzt `content/<slug>/support.html` die Support-Seite (z. B. häufige Fragen). In beiden Fragmenten werden `{{COMPANY}}` und `{{EMAIL}}` beim Build ersetzt.
+
+Bei jedem Push auf `main`, der `apps.json`, `build.py`, `content/` oder `assets/` ändert, baut die GitHub Action `.github/workflows/build.yml` die Seiten neu und committet `docs/`. Lokal bauen ist dann nicht mehr nötig.
+
 `docs/` enthält nur auslieferbare Dateien. Generierte HTML-Dateien nicht direkt bearbeiten; Änderungen dort würden beim nächsten Build überschrieben. Nach einem Build `apps.json`, `build.py`, `content/`, Assets und `docs/` gemeinsam committen und pushen. GitHub Pages veröffentlicht `main:/docs` automatisch.
 
 ## Aktueller Inhaltsstatus
@@ -38,7 +42,6 @@ Die Website ist eine Vorschau mit `noindex, nofollow` und einem sichtbaren Hinwe
 - Gewerbe-/Kammerangaben, Behörde und gegebenenfalls erforderliche Offenlegungsangaben im Impressum.
 - Je App: tatsächliche Datenarten, Zwecke, Rechtsgrundlagen, Empfänger/Dienstleister, Speicherfristen, Konten, Löschwege, Käufe und gegebenenfalls Daten Minderjähriger oder sensible Daten.
 - App-Store-Links, sofern gewünscht. Leere Buttons wurden entfernt.
-- Inhalte zu Stapel.
 
 Erst nach Vervollständigung die Vorschauhinweise und `noindex` in `build.py` entfernen und `robots.txt` entsprechend anpassen. Eine Website ersetzt keine Prüfung, ob die Rechtstexte zur tatsächlich veröffentlichten App passen.
 
