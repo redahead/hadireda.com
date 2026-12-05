@@ -30,9 +30,11 @@ python3 -m http.server 8765 --directory docs
 
 Optional ergänzt `content/<slug>/support.html` die Support-Seite (z. B. häufige Fragen). In beiden Fragmenten werden `{{COMPANY}}` und `{{EMAIL}}` beim Build ersetzt.
 
-Bei jedem Push auf `main`, der `apps.json`, `build.py`, `content/` oder `assets/` ändert, baut die GitHub Action `.github/workflows/build.yml` die Seiten neu und committet `docs/`. Lokal bauen ist dann nicht mehr nötig.
+Die GitHub Action `.github/workflows/build.yml` prüft den Build und die erzeugten Links bereits bei Pull Requests. Nach Änderungen an den Quelldateien auf `main` baut sie `docs/` neu, committet das Ergebnis und fordert ausdrücklich einen GitHub-Pages-Build an. Das ist nötig, weil ein Bot-Commit mit `GITHUB_TOKEN` allein keine Pages-Veröffentlichung auslöst. Der Veröffentlichungsjob läuft nur auf `main` und benötigt keine zusätzlichen Secrets. Lokal bauen ist für die Veröffentlichung nicht mehr nötig.
 
-`docs/` enthält nur auslieferbare Dateien. Generierte HTML-Dateien nicht direkt bearbeiten; Änderungen dort würden beim nächsten Build überschrieben. Nach einem Build `apps.json`, `build.py`, `content/`, Assets und `docs/` gemeinsam committen und pushen. GitHub Pages veröffentlicht `main:/docs` automatisch.
+`docs/` enthält nur auslieferbare Dateien. Generierte HTML-Dateien nicht direkt bearbeiten; Änderungen dort würden beim nächsten Build überschrieben. Zum Prüfen eines PRs kann `docs/` bereits lokal erzeugt und mitcommittet werden. GitHub Pages veröffentlicht weiterhin `main:/docs`.
+
+Lokale Prüfung: `python3 -m unittest discover -s tests -v`. Sie baut die Website in einem temporären Verzeichnis und prüft die Stapel-Fragmente, Kontaktlinks, Platzhalter, App-Icons, internen Links und Hosting-Dateien.
 
 ## Aktueller Inhaltsstatus
 

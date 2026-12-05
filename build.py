@@ -106,7 +106,7 @@ def fragment(slug, name):
     path = SOURCE / "content" / slug / f"{name}.html"
     if not path.exists():
         return ""
-    return path.read_text().replace("{{COMPANY}}", COMPANY).replace("{{EMAIL}}", EMAIL)
+    return path.read_text(encoding="utf-8").replace("{{COMPANY}}", COMPANY).replace("{{EMAIL}}", EMAIL)
 
 
 def t(app, text):
@@ -173,6 +173,8 @@ f"""<section class="portfolio-head wrap">
 for app in APPS:
     n, slug = app["name"], app["slug"]
     tabs = lambda pre: app_tabs(app, pre)
+    support_fragment = fragment(slug, "support")
+    support_extra = f"\n{support_fragment.rstrip()}" if support_fragment.strip() else ""
 
     # ---------- App-Seite ----------
     feats = "\n    ".join(f'<li><strong>{t(app, a)}</strong><span>{b}</span></li>' for a, b in app["features"])
@@ -208,8 +210,7 @@ for app in APPS:
   <h2>Kontakt</h2>
   <p>E-Mail: <a href="mailto:{SUPPORT}?subject={n}%20Support">{SUPPORT}</a><br>
   </p>
-  <p>Hilfreich ist, wenn du mitschickst: Gerät, Betriebssystem-Version, App-Version und eine kurze Beschreibung, was passiert ist.</p>
-{fragment(slug, 'support')}
+  <p>Hilfreich ist, wenn du mitschickst: Gerät, Betriebssystem-Version, App-Version und eine kurze Beschreibung, was passiert ist.</p>{support_extra}
 
   <h2>Daten und Konto löschen</h2>
   <p>Du möchtest Auskunft zu deinen Daten oder eine Löschung anfragen? Auf der <a href="../datenloeschung/index.html">Seite zur Datenlöschung</a> findest du den Kontakt und die benötigten Angaben.</p>
