@@ -2,6 +2,7 @@
 import os, sys, json, shutil, re
 from pathlib import Path
 from urllib.parse import quote
+from html import escape
 
 SOURCE = Path(__file__).resolve().parent
 ROOT = str(Path(sys.argv[1]).resolve()) if len(sys.argv) > 1 else str(SOURCE / "docs")
@@ -14,6 +15,7 @@ ICON = ('<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" '
         '<path d="m2 17.5 10 5 10-5" opacity=".55"/></svg>')
 
 COMPANY = "Compare 123 GmbH"
+DIRECTOR = "Reda Hadi"
 EMAIL = "hello@hadireda.com"
 SUPPORT = "hello@hadireda.com"
 TODO = lambda s: f'<span class="todo">{s}</span>'
@@ -257,7 +259,7 @@ page("impressum", "Impressum – hadireda",
     <dt>Firma</dt><dd>{COMPANY}</dd>
     <dt>Anschrift</dt><dd>Gartenheimstraße 29a/Haus 10/T<br>1220 Wien, Österreich</dd>
     <dt>E-Mail</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd>
-    <dt>Geschäftsführer</dt><dd>Reda Hadi</dd>
+    <dt>Geschäftsführer</dt><dd>{DIRECTOR}</dd>
     <dt>Firmenbuchnummer</dt><dd>FN 498482 m</dd>
     <dt>Firmenbuchgericht</dt><dd>Handelsgericht Wien</dd>
     <dt>UID-Nummer</dt><dd>ATU73739047</dd>
@@ -274,7 +276,7 @@ page("impressum", "Impressum – hadireda",
 
   <h2>Offenlegung gemäß § 25 MedienG</h2>
   <p>Medieninhaber: {COMPANY}, Gartenheimstraße 29a/Haus 10/T, 1220 Wien<br>
-  Geschäftsführer: Reda Hadi<br>
+  Geschäftsführer: {DIRECTOR}<br>
   Gesellschafter: {TODO("Gesellschafter und Anteile eintragen")}</p>
   <p>Grundlegende Richtung: Portfolio der Apps der {COMPANY} mit Support- und Datenschutzinformationen.</p>
 
@@ -328,7 +330,6 @@ with open(os.path.join(ROOT, "assets", "favicon.svg"), "w") as f:
     f.write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#ff5a36"/>'
             '<g transform="translate(4 4)" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">'
             '<path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="m2 13 10 5 10-5"/><path d="m2 17.5 10 5 10-5" opacity=".55"/></g></svg>')
-print("ok")
 
 # GitHub Pages: ausschließlich statische Dateien, kein Jekyll-Build.
 (Path(ROOT) / ".nojekyll").touch()
@@ -338,3 +339,35 @@ if domain.exists():
     shutil.copyfile(domain, Path(ROOT) / "CNAME")
 elif (Path(ROOT) / "CNAME").exists():
     (Path(ROOT) / "CNAME").unlink()
+
+# Vollständige App-Seiten überschreiben die generischen Seiten erst am Ende.
+# Damit bleiben eigene Gestaltung und Sprachvarianten bei jedem Build erhalten.
+for app in APPS:
+    pages = SOURCE / "content" / app["slug"] / "pages"
+    for source in sorted(pages.rglob("index.html")):
+        html = source.read_text(encoding="utf-8")
+        for key, value in {"COMPANY": COMPANY, "EMAIL": EMAIL, "DIRECTOR": DIRECTOR}.items():
+            html = html.replace("{{" + key + "}}", escape(value, quote=True))
+        if "{{" in html:
+            raise ValueError(f"Unbekannter Platzhalter in {source}")
+        english = '<html lang="en"' in html
+        notice = (
+            '<strong>Preview</strong> · These legal texts are still being prepared. '
+            'This version is not yet intended for use as App Store legal documentation.'
+            if english else
+            '<strong>Vorschau</strong> · Die Rechtstexte sind noch in Vorbereitung. '
+            'Diese Fassung ist noch nicht für die Verwendung als App-Store-Rechtstext vorgesehen.'
+        )
+        # Derselbe Veröffentlichungsstatus wie bei den übrigen Rechtstexten.
+        html = html.replace('</head>', '''<meta name="robots" content="noindex, nofollow">
+<style>
+.preview-notice{max-width:716px;margin:20px auto 0;padding:14px 18px;border:1px solid var(--acc);border-radius:12px;font-size:14px;line-height:1.5}
+body{overflow-wrap:anywhere}h1{font-size:clamp(28px,6vw,38px)}
+@media(max-width:760px){.preview-notice{margin-left:22px;margin-right:22px}th,td{padding:8px 5px}}
+</style></head>''')
+        html = html.replace('</header>', '</header>\n<aside class="preview-notice">' + notice + '</aside>', 1)
+        target = Path(ROOT) / app["slug"] / source.relative_to(pages)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(html, encoding="utf-8")
+
+print("ok")
