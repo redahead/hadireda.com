@@ -57,7 +57,8 @@ class WebsiteBuild(unittest.TestCase):
     def test_existing_apps_keep_fallback_when_no_fragment_exists(self):
         for app in json.loads((SOURCE / "apps.json").read_text(encoding="utf-8")):
             slug = app["slug"]
-            if not (SOURCE / "content" / slug / "datenschutz.html").exists():
+            content = SOURCE / "content" / slug
+            if not (content / "datenschutz.html").exists() and not (content / "pages/datenschutz/index.html").exists():
                 self.assertIn("Erklärung in Vorbereitung", self.pages[f"{slug}/datenschutz/index.html"])
             if not (SOURCE / "content" / slug / "support.html").exists():
                 self.assertNotIn("Ein Screenshot liegt im falschen Stapel.", self.pages[f"{slug}/support/index.html"])

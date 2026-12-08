@@ -23,6 +23,31 @@ Die verbindliche Datenschutzerklärung einer App kommt als HTML-Fragment nach `c
 
 Gemeinsame Anbieterangaben, Website-Datenschutz, Support- und Löschseiten werden in `build.py` gepflegt.
 
+### Gebetsmoment: deutsche und englische Seiten
+
+Die acht vollständigen HTML-Vorlagen liegen unter `content/gebetsmoment/pages/`.
+Der Build übernimmt sie nach den allgemeinen Seiten und erhält dabei Gestaltung,
+Sprachwechsel und kanonische URLs. `{{COMPANY}}`, `{{EMAIL}}` und `{{DIRECTOR}}`
+kommen aus `build.py`. Der Build ergänzt weiterhin den sichtbaren Vorschauhinweis
+in der jeweiligen Sprache und `noindex, nofollow`.
+
+| Deutsch | Englisch |
+| --- | --- |
+| `/gebetsmoment/datenschutz/` | `/gebetsmoment/en/privacy/` |
+| `/gebetsmoment/support/` | `/gebetsmoment/en/support/` |
+| `/gebetsmoment/impressum/` | `/gebetsmoment/en/imprint/` |
+| `/gebetsmoment/nutzungsbedingungen/` | `/gebetsmoment/en/terms/` |
+
+Die Inhalte stammen aus `hadireda-gebetsmoment.zip` (Stand 6. Dezember 2026).
+Die Geschäftsführung wurde aus dem bestehenden zentralen Impressum übernommen.
+Die dort noch offenen Firmenangaben sowie die Aussagen zu Dienstleisterverträgen,
+Datenstandorten, Einwilligungen und tatsächlich verfügbaren App-Funktionen müssen
+vor Verwendung als endgültige Rechtstexte bestätigt werden. Der Import bestätigt
+diese Angaben nicht. Die App- und Store-Konfiguration wird hier nicht verändert.
+
+Mit `python3 -m unittest discover -s tests -v` werden ein frischer Build,
+alle acht Seiten, Sprachwechsel sowie interne Links, Assets und Anker geprüft.
+
 ```sh
 python3 build.py
 python3 -m http.server 8765 --directory docs
