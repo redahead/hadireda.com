@@ -28,8 +28,10 @@ Gemeinsame Anbieterangaben, Website-Datenschutz, Support- und Löschseiten werde
 Die acht vollständigen HTML-Vorlagen liegen unter `content/gebetsmoment/pages/`.
 Der Build übernimmt sie nach den allgemeinen Seiten und erhält dabei Gestaltung,
 Sprachwechsel und kanonische URLs. `{{COMPANY}}`, `{{EMAIL}}` und `{{DIRECTOR}}`
-kommen aus `build.py`. Der Build ergänzt weiterhin den sichtbaren Vorschauhinweis
-in der jeweiligen Sprache und `noindex, nofollow`.
+kommen aus `build.py`. Die auf diesem Branch vorbereitete Gebetsmoment-Fassung vom 08.12.2026 enthält
+keinen Vorschauhinweis auf den acht vollständigen App-Seiten. `noindex, nofollow`
+bleibt erhalten. Andere Apps und allgemeine Seiten behalten ihren Vorschauhinweis.
+Vor Push/Veröffentlichung ist die Betreiberfreigabe dieses konkreten Pakets erforderlich.
 
 | Deutsch | Englisch |
 | --- | --- |
@@ -38,7 +40,9 @@ in der jeweiligen Sprache und `noindex, nofollow`.
 | `/gebetsmoment/impressum/` | `/gebetsmoment/en/imprint/` |
 | `/gebetsmoment/nutzungsbedingungen/` | `/gebetsmoment/en/terms/` |
 
-Die Inhalte stammen aus `hadireda-gebetsmoment.zip` (Stand 6. Dezember 2026).
+Die Inhalte wurden auf den Stand 8. Dezember 2026 gebracht: bestätigter Geschäftsführer Hadi Reda,
+keine Namen in Push-Mitteilungen, korrekte Streaming-Fristen und technische Anbieter-Datenflüsse.
+Die öffentlichen DPA-Originale werden verlinkt; private Konto- oder Vertragsbelege gehören nicht in dieses Repository.
 Die Geschäftsführung wurde aus dem bestehenden zentralen Impressum übernommen.
 Die dort noch offenen Firmenangaben sowie die Aussagen zu Dienstleisterverträgen,
 Datenstandorten, Einwilligungen und tatsächlich verfügbaren App-Funktionen müssen

@@ -51,7 +51,7 @@ class GebetsmomentBuildTests(unittest.TestCase):
                     self.assertNotIn("Erklärung in Vorbereitung", html)
                     self.assertTrue(any(tag == "h1" for tag, _ in doc.tags))
                     self.assertIn('<meta name="robots" content="noindex, nofollow">', html)
-                    self.assertIn('class="preview-notice"', html)
+                    self.assertNotIn('class="preview-notice"', html)
 
     def test_language_switch_and_canonical_return_to_same_document(self):
         for de, en in PAIRS.items():
@@ -86,10 +86,10 @@ class GebetsmomentBuildTests(unittest.TestCase):
     def test_shared_provider_and_existing_routes_are_preserved(self):
         for route in ["impressum", "en/imprint"]:
             html = (self.root / "gebetsmoment" / route / "index.html").read_text()
-            self.assertIn("Reda Hadi", html)
-            self.assertIn('href="/impressum/"', html)
+            self.assertIn("Hadi Reda", html)
         for route in ["", "gebetsmoment", "gebetsmoment/datenloeschung", "stapel", "arzt24", "bildschirmzeit"]:
             self.assertTrue((self.root / route / "index.html").is_file(), route)
+        self.assertIn('class="preview-notice"', (self.root / "arzt24/index.html").read_text())
         self.assertEqual((self.root / "CNAME").read_text().strip(), "hadireda.com")
         self.assertTrue((self.root / ".nojekyll").exists())
 

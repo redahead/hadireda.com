@@ -18,6 +18,8 @@ COMPANY = "Compare 123 GmbH"
 DIRECTOR = "Reda Hadi"
 EMAIL = "hello@hadireda.com"
 SUPPORT = "hello@hadireda.com"
+# Prepared for operator approval; only these complete app pages omit the preview banner.
+LEGAL_RELEASE_PAGES = {"gebetsmoment"}
 TODO = lambda s: f'<span class="todo">{s}</span>'
 
 
@@ -365,7 +367,8 @@ for app in APPS:
 body{overflow-wrap:anywhere}h1{font-size:clamp(28px,6vw,38px)}
 @media(max-width:760px){.preview-notice{margin-left:22px;margin-right:22px}th,td{padding:8px 5px}}
 </style></head>''')
-        html = html.replace('</header>', '</header>\n<aside class="preview-notice">' + notice + '</aside>', 1)
+        if app["slug"] not in LEGAL_RELEASE_PAGES:
+            html = html.replace('</header>', '</header>\n<aside class="preview-notice">' + notice + '</aside>', 1)
         target = Path(ROOT) / app["slug"] / source.relative_to(pages)
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(html, encoding="utf-8")
