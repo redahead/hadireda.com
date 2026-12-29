@@ -53,6 +53,43 @@ class GebetsmomentBuildTests(unittest.TestCase):
                     self.assertIn('<meta name="robots" content="noindex, nofollow">', html)
                     self.assertNotIn('class="preview-notice"', html)
 
+    def test_both_subscription_periods_across_terms_privacy_and_support(self):
+        for de in ("nutzungsbedingungen", "datenschutz", "support"):
+            for route, periods in ((de, "Monats- oder Jahresabo"),
+                                   (PAIRS[de], "monthly or annual subscription")):
+                with self.subTest(route=route):
+                    content = (self.root / "gebetsmoment" / route / "index.html").read_text()
+                    self.assertIn(periods, content)
+                    self.assertNotRegex(content, r"(?:€|\$)\s*\d|\d\s*(?:€|\$)")
+                    self.assertNotIn("Each term is one month", content)
+                    self.assertNotIn("Laufzeit jeweils ein Monat", content)
+
+    def test_annual_trial_and_renewals_are_explained(self):
+        for route, phrases in {
+            "en/terms": ("7-day free trial of the annual plan", "monthly plan has no free trial",
+                         "renews for the same period", "24 hours", "Downloads and automatic preloading are disabled"),
+            "nutzungsbedingungen": ("7 Tagen kostenloser Probezeit", "Monatsabo gibt es keine kostenlose Probezeit",
+                                   "automatisch um jeweils einen Monat oder ein Jahr", "24 Stunden",
+                                   "Downloads und automatisches Vorladen sind deaktiviert"),
+        }.items():
+            with self.subTest(route=route):
+                content = (self.root / "gebetsmoment" / route / "index.html").read_text()
+                for phrase in phrases:
+                    self.assertIn(phrase, content)
+
+    def test_paused_postback_connection_preserves_subscription_disclosures(self):
+        for route, paused, history, stale in [
+            ("datenschutz", "Weiterleitung pausiert", "bereits übermittelte Daten",
+             "RevenueCat sendet ausgewählte Ereignisse"),
+            ("en/privacy", "transfers paused", "data already sent",
+             "RevenueCat sends selected App Store subscription events"),
+        ]:
+            with self.subTest(route=route):
+                content = (self.root / "gebetsmoment" / route / "index.html").read_text()
+                for phrase in [paused, history, "RevenueCat", "OneSignal", "https://postback.sh/privacy"]:
+                    self.assertIn(phrase, content)
+                self.assertNotIn(stale, content)
+
     def test_language_switch_and_canonical_return_to_same_document(self):
         for de, en in PAIRS.items():
             for route, other, language in [(de, en, "en"), (en, de, "de")]:
