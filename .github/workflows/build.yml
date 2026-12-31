@@ -1,0 +1,84 @@
+name: Website bauen
+
+# Baut docs/ aus apps.json, build.py, content/ und assets/ neu und committet das Ergebnis.
+# Ein expliziter Pages-Build veröffentlicht main:/docs auch nach Bot-Commits.
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "apps.json"
+      - "build.py"
+      - "CNAME"
+      - "content/**"
+      - "assets/**"
+      - "tests/**"
+      - ".github/workflows/build.yml"
+  push:
+    branches: [main]
+    paths:
+      - "apps.json"
+      - "build.py"
+      - "CNAME"
+      - "content/**"
+      - "assets/**"
+      - "tests/**"
+      - ".github/workflows/build.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: website-build-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Seiten und Fragmente prüfen
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build und interne Links prüfen
+        run: python3 -m unittest discover -s tests -v
+
+  publish:
+    name: Seiten erzeugen und veröffentlichen
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Aktuellen Hauptzweig prüfen
+        run: python3 -m unittest discover -s tests -v
+      - name: Seiten erzeugen
+        run: python3 build.py
+      - name: docs/ committen, falls sich etwas geändert hat
+        run: |
+          if [ -n "$(git status --porcelain docs)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add docs
+            git commit -m "docs: Website neu gebaut"
+            git push origin HEAD:main
+          else
+            echo "Keine Änderungen in docs/"
+          fi
+      - name: GitHub-Pages-Veröffentlichung anfordern
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
